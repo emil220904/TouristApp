@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/controlsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#CCFFFFFF"
+        android:padding="12dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/tvRadius"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Радиус: 1000 м"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#000000" />
+
+        <SeekBar
+            android:id="@+id/seekBarRadius"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="5000"
+            android:progress="1000"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:progressTint="#FF1E90FF"
+            android:thumbTint="#FF1E90FF" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="3"
+            android:rowCount="2"
+            android:paddingBottom="8dp">
+            <CheckBox android:id="@+id/cbRestaurants" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Храна" android:textColor="#000000" android:textStyle="bold"  android:checked="true" />
+            <CheckBox android:id="@+id/cbCafes" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Кафе/Бар" android:textColor="#000000" android:textStyle="bold" android:checked="false" />
+            <CheckBox android:id="@+id/cbParks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Паркове" android:textColor="#000000" android:textStyle="bold" android:checked="false" />
+            <CheckBox android:id="@+id/cbMuseums" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Музеи" android:textColor="#000000" android:textStyle="bold" android:checked="true" />
+            <CheckBox android:id="@+id/cbAttractions" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Забележ." android:textColor="#000000" android:textStyle="bold" android:checked="true" />
+        </GridLayout>
+
+        <Button
+            android:id="@+id/btnSearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FF1E90FF"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:text="Търси обекти наблизо" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomSheet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:elevation="8dp"
+        android:padding="16dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:id="@+id/tvPoiName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Име на обекта"
+            android:textColor="#000000"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvPoiCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Категория"
+            android:textColor="#FF1E90FF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/tvPoiDistance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Разстояние: --"
+            android:textColor="#32CD32"
+            android:textStyle="bold"
+            android:textSize="14sp"
+            android:layout_marginTop="6dp" />
+
+        <TextView
+            android:id="@+id/tvPoiAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Адрес: --"
+            android:textColor="#555555"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+        <TextView
+            android:id="@+id/tvPoiHours"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Работно време: --"
+            android:textColor="#555555"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/btnNavigate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#FF1E90FF"
+            android:text="Навигация (Google Maps)"
+            android:textColor="@android:color/white"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabMyLocation"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_my_location"
+        app:backgroundTint="@android:color/white"
+        android:contentDescription="Центрирай моята локация"
+        app:layout_constraintBottom_toTopOf="@id/bottomSheet"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:tint="#FF1E90FF" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
